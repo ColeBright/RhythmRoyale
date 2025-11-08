@@ -1,0 +1,56 @@
+﻿# Visual Studio / .NET / MAUI common ignores
+.vs/
+bin/
+obj/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+*.log
+
+# Rider / JetBrains
+.idea/
+
+# VS Code
+.vscode/
+
+# NuGet
+*.nupkg
+packages/
+# NuGet local cache (optional)
+*.nuget/
+
+# Publish output
+publish/
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+
+# Fonts / assets built artifacts (optional)
+*.ttf
+*.otf
+
+# Xamarin/MAUI / Android / iOS
+*.apk
+*.aab
+*.keystore
+*.p12
+obj/Debug/
+obj/Release/
+.android/
+.gradle/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+
+# User secrets (if used)
+secrets.json

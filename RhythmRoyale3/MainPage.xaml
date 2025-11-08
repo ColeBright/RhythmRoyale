@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="RhythmRoyale3.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:RhythmRoyale3.ViewModels;assembly=RhythmRoyale3.Core"
+    x:DataType="vm:MainPageViewModel">
+
+    <VerticalStackLayout Padding="16" Spacing="12" HorizontalOptions="CenterAndExpand">
+        <!--<Label Text="{Binding LocationStatus}" FontAttributes="Bold" />
+
+        <Label Text="{Binding Latitude, StringFormat='Lat: {0:F6}'}" />
+        <Label Text="{Binding Longitude, StringFormat='Lon: {0:F6}'}" />-->
+
+        <Label Text="Rhythm Royale" FontSize="Title" TextColor="Lavender" FontFamily="Headstone" HorizontalOptions="CenterAndExpand" />
+
+        <HorizontalStackLayout Spacing="8">
+            <Entry Text="{Binding ZipCode}" Placeholder="Enter ZIP" WidthRequest="180" />
+            <Button Text="Lookup" Command="{Binding LookupByZipCommand}" CommandParameter="{Binding ZipCode}" />
+        </HorizontalStackLayout>
+
+        <Button Text="Refresh Location" Command="{Binding RefreshLocationCommand}" />
+
+        <Border StrokeShape="RoundRectangle 8">
+            <WebView HeightRequest="320">
+                <WebView.Source>
+                    <HtmlWebViewSource Html="{Binding EmbedHtml}" />
+                </WebView.Source>
+            </WebView>
+        </Border>
+        
+        <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+        <Label Text="{Binding LastError}" TextColor="Red" />
+    </VerticalStackLayout>
+</ContentPage>
